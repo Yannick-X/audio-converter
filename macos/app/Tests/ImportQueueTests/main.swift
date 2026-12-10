@@ -1,0 +1,22 @@
+import Foundation
+
+let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+defer { try? FileManager.default.removeItem(at: root) }
+let qq = root.appendingPathComponent("qq.mgg")
+let ncm = root.appendingPathComponent("song.ncm")
+try Data([1]).write(to: qq)
+try Data([2]).write(to: ncm)
+let alias = root.appendingPathComponent("alias.ncm")
+try FileManager.default.createSymbolicLink(at: alias, withDestinationURL: ncm)
+var queue = ImportQueue()
+let firstScan = queue.append([qq])
+precondition(firstScan.count == 1)
+let latestScan = queue.append([ncm])
+precondition(latestScan.count == 2 && latestScan.contains(qq) && latestScan.contains(ncm))
+precondition(firstScan.count == 1, "An in-flight scan snapshot must remain immutable")
+precondition(queue.append([qq, ncm, alias]).count == 2, "Repeated and aliased drops must deduplicate")
+queue.reset()
+precondition(queue.roots.isEmpty)
+precondition(queue.append([ncm, qq]).count == 2, "Reverse import order must retain both files")
+print("6 import-queue checks passed")

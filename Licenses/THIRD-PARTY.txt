@@ -1,0 +1,13 @@
+TuneFree Plus 4.0.0
+Original TuneFree: MIT (see TuneFree-MIT.txt).
+Mutagen 1.47.0: GPL v2 or later; https://github.com/quodlibet/mutagen/tree/release-1.47.0
+FFmpeg 7.1 arm64 binary from imageio-ffmpeg 0.6.0, GPL enabled.
+FFmpeg project and source: https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+Binary provider and build recipes: https://github.com/imageio/imageio-ffmpeg
+FFmpeg license follows GPL v2 or later; see Mutagen-GPL.txt for the GPL text.
+imageio-ffmpeg wrapper: BSD 2-Clause.
+PyInstaller: GPL with bootloader exception, see PyInstaller-COPYING.txt.
+Python 3.9.6 runtime: Python Software Foundation License, https://docs.python.org/3.9/license.html
+Swift frontend uses macOS system frameworks.
+
+NCM parser adapted from Unlock Music, Copyright (c) 2019-2023 MengYX, MIT. See UnlockMusic-MIT.txt. Uses macOS CommonCrypto. No upstream network artwork logic is included.
